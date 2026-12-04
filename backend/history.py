@@ -12,6 +12,7 @@ from ml.config import LABELS
 
 STATUSES = {"pending": "Ожидает проверки", "needs_review": "Нужна проверка",
             "confirmed": "Подтверждено", "corrected": "Исправлено"}
+LOCAL_OWNER = "local"
 FIELDS = ("id, created_at, filename, predicted, score, alternatives, processing_ms, model_version, "
           "status, corrected_class, needs_review, threshold")
 
@@ -22,7 +23,8 @@ class History:
         self.database = storage / "history.sqlite3"
         with self.connect() as connection:
             connection.execute("PRAGMA journal_mode=WAL")
-            connection.executescript("""
+            connection.execute("BEGIN IMMEDIATE")
+            connection.execute("""
                 CREATE TABLE IF NOT EXISTS predictions (
                     id TEXT PRIMARY KEY, created_at TEXT NOT NULL,
                     filename TEXT NOT NULL, filename_search TEXT NOT NULL,
@@ -32,9 +34,15 @@ class History:
                         CHECK (status IN ('pending', 'confirmed', 'corrected')),
                     corrected_class TEXT, needs_review INTEGER NOT NULL,
                     threshold REAL NOT NULL, image BLOB NOT NULL,
+                    owner TEXT NOT NULL DEFAULT 'local',
                     CHECK ((status = 'corrected') = (corrected_class IS NOT NULL))
-                );
-                CREATE INDEX IF NOT EXISTS predictions_created ON predictions(created_at DESC, id DESC);
+                )
+            """)
+            columns = {row["name"] for row in connection.execute("PRAGMA table_info(predictions)")}
+            if "owner" not in columns:
+                connection.execute("ALTER TABLE predictions ADD COLUMN owner TEXT NOT NULL DEFAULT 'local'")
+            connection.execute("""
+                CREATE INDEX IF NOT EXISTS predictions_owner_created ON predictions(owner, created_at DESC, id DESC)
             """)
 
     @contextmanager
@@ -58,34 +66,36 @@ class History:
         item["image"] = f"/api/history/{item['id']}/image"
         return item
 
-    def add(self, filename, image, predicted, score, alternatives, processing_ms, model_version, threshold):
+    def add(self, filename, image, predicted, score, alternatives, processing_ms, model_version, threshold, *, owner):
         item_id = str(uuid4())
         timestamp = datetime.now(timezone.utc).isoformat(timespec="milliseconds")
         with self.connect() as connection:
             connection.execute("""
                 INSERT INTO predictions (id, created_at, filename, filename_search, image, predicted, score, alternatives,
-                    processing_ms, model_version, threshold, needs_review, status)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')
+                    processing_ms, model_version, threshold, needs_review, owner, status)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')
             """, (item_id, timestamp, filename, filename.casefold(), image, predicted, score, json.dumps(alternatives),
-                  processing_ms, model_version, threshold, int(score < threshold)))
-            return self.read(connection, item_id)
+                  processing_ms, model_version, threshold, int(score < threshold), owner))
+            return self.read(connection, item_id, owner)
 
-    def read(self, connection, item_id):
-        row = connection.execute(f"SELECT {FIELDS} FROM predictions WHERE id = ?", (item_id,)).fetchone()
+    def read(self, connection, item_id, owner):
+        row = connection.execute(f"SELECT {FIELDS} FROM predictions WHERE id = ? AND owner = ?",
+                                 (item_id, owner)).fetchone()
         return self.public(row)
 
-    def get(self, item_id):
+    def get(self, item_id, *, owner):
         with self.connect() as connection:
-            return self.read(connection, item_id)
+            return self.read(connection, item_id, owner)
 
-    def get_image(self, item_id):
+    def get_image(self, item_id, *, owner):
         with self.connect() as connection:
-            row = connection.execute("SELECT image FROM predictions WHERE id = ?", (item_id,)).fetchone()
+            row = connection.execute("SELECT image FROM predictions WHERE id = ? AND owner = ?",
+                                     (item_id, owner)).fetchone()
             return row["image"] if row else None
 
     @staticmethod
-    def filters(query, category, status):
-        terms, values = [], []
+    def filters(query, category, status, owner):
+        terms, values = ["owner = ?"], [owner]
         if query:
             query = query.casefold()
             terms.append("(instr(filename_search, ?) > 0 OR instr(id, ?) > 0 OR instr(model_version, ?) > 0"
@@ -101,10 +111,10 @@ class History:
         elif status:
             terms.append("status = ?")
             values.append(status)
-        return (" WHERE " + " AND ".join(terms) if terms else ""), values
+        return " WHERE " + " AND ".join(terms), values
 
-    def listing(self, query="", category="", status="", limit=24, offset=0):
-        where, values = self.filters(query, category, status)
+    def listing(self, query="", category="", status="", limit=24, offset=0, *, owner):
+        where, values = self.filters(query, category, status, owner)
         with self.connect() as connection:
             connection.execute("BEGIN")
             total = connection.execute("SELECT count(*) FROM predictions" + where, values).fetchone()[0]
@@ -112,18 +122,19 @@ class History:
                                        [*values, limit, offset])
             return {"items": [self.public(row) for row in items], "total": total, "limit": limit, "offset": offset}
 
-    def review(self, item_id, status, class_id):
+    def review(self, item_id, status, class_id, *, owner):
         with self.connect() as connection:
-            connection.execute("UPDATE predictions SET status = ?, corrected_class = ? WHERE id = ?",
-                               (status, class_id, item_id))
-            return self.read(connection, item_id)
+            connection.execute("UPDATE predictions SET status = ?, corrected_class = ? WHERE id = ? AND owner = ?",
+                               (status, class_id, item_id, owner))
+            return self.read(connection, item_id, owner)
 
-    def delete(self, item_id):
+    def delete(self, item_id, *, owner):
         with self.connect() as connection:
-            return connection.execute("DELETE FROM predictions WHERE id = ?", (item_id,)).rowcount == 1
+            return connection.execute("DELETE FROM predictions WHERE id = ? AND owner = ?",
+                                      (item_id, owner)).rowcount == 1
 
-    def export(self, query, category, status):
-        where, values = self.filters(query, category, status)
+    def export(self, query, category, status, *, owner):
+        where, values = self.filters(query, category, status, owner)
         header = ("ID", "Время UTC", "Файл", "Прогноз", "Оценка модели", "Версия", "Статус",
                   "Исправленный класс", "Обработка, мс")
         with self.connect() as connection:

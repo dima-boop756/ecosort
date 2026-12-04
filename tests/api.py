@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 from socket import socket
+import sqlite3
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -28,13 +29,15 @@ def artifact(filename):
 
 
 @contextmanager
-def server(storage, missing_model=False):
+def server(storage, missing_model=False, isolate_history=False):
     with socket() as listener:
         listener.bind(("127.0.0.1", 0))
         port = listener.getsockname()[1]
     env = {**os.environ, "ECOSORT_STORAGE": str(storage), "PYTHONUTF8": "1"}
     env.pop("ECOSORT_MODEL", None)
     env.pop("ECOSORT_RESULTS", None)
+    env.pop("RAILWAY_PROJECT_ID", None)
+    env["ECOSORT_ISOLATE_HISTORY"] = "1" if isolate_history else "0"
     if missing_model:
         env["ECOSORT_MODEL"] = str(storage / "absent.joblib")
     base = f"http://127.0.0.1:{port}"
@@ -83,12 +86,14 @@ def http(base, path, method="GET", payload=None, headers=None):
         return response.status, content, response.headers
 
 
-def upload(base, data, filename="photo.jpg"):
+def upload(base, data, filename="photo.jpg", cookie=None):
     boundary = "EcoSortIntegrationBoundary"
     opening = (f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="{filename}"\r\n'
                "Content-Type: application/octet-stream\r\n\r\n").encode("utf-8")
-    return http(base, "/api/predict", "POST", opening + data + f"\r\n--{boundary}--\r\n".encode(),
-                {"Content-Type": f"multipart/form-data; boundary={boundary}"})
+    headers = {"Content-Type": f"multipart/form-data; boundary={boundary}"}
+    if cookie:
+        headers["Cookie"] = cookie
+    return http(base, "/api/predict", "POST", opening + data + f"\r\n--{boundary}--\r\n".encode(), headers)
 
 
 def source(path):
@@ -234,7 +239,62 @@ class Evidence(unittest.TestCase):
 
             with server(storage, missing_model=True) as base:
                 self.assertFalse(http(base, "/api/health")[1]["model_ready"])
+                self.assertEqual(http(base, "/api/ready")[0], 503)
                 self.assertEqual(upload(base, source(review_row.path))[0], 503)
+
+    def test_hosted_journals_are_isolated_and_legacy_rows_survive(self):
+        photo = (RESULTS / "media/dataset/glass193.webp").read_bytes()
+        legacy_id = "ae1fb3db-3729-4f68-92bb-15d8f5f35f11"
+        with TemporaryDirectory(prefix="ecosort-hosted-api-") as temp:
+            storage = Path(temp)
+            connection = sqlite3.connect(storage / "history.sqlite3")
+            with connection:
+                connection.execute("""
+                    CREATE TABLE predictions (
+                        id TEXT PRIMARY KEY, created_at TEXT, filename TEXT, filename_search TEXT,
+                        predicted TEXT, score REAL, alternatives TEXT, processing_ms REAL,
+                        model_version TEXT, status TEXT, corrected_class TEXT, needs_review INTEGER,
+                        threshold REAL, image BLOB
+                    )
+                """)
+                connection.execute("""
+                    INSERT INTO predictions VALUES (?, '2026-01-01', 'legacy.jpg', 'legacy.jpg', 'glass',
+                        0.8, '[]', 50, 'legacy', 'pending', NULL, 0, 0.66, ?)
+                """, (legacy_id, photo))
+            connection.close()
+
+            with server(storage, isolate_history=True) as base:
+                code, record, response = upload(base, photo, "hosted.webp")
+                self.assertEqual(code, 201)
+                self.assertEqual(response["Cache-Control"], "private, no-store")
+                set_cookie = response["Set-Cookie"]
+                for option in ("__Host-ecosort-history=", "HttpOnly", "Secure", "SameSite=Lax"):
+                    self.assertIn(option, set_cookie)
+                owner = {"Cookie": set_cookie.split(";", 1)[0]}
+                record_url = "/api/history/" + record["id"]
+                code, listing, visitor_response = http(base, "/api/history")
+                self.assertEqual((code, listing["total"]), (200, 0))
+                visitor = {"Cookie": visitor_response["Set-Cookie"].split(";", 1)[0]}
+                self.assertNotEqual(owner, visitor)
+                self.assertEqual(http(base, "/api/history", headers=owner)[1]["total"], 1)
+                self.assertEqual(http(base, record_url, headers=visitor)[0], 404)
+                self.assertEqual(http(base, record["image"], headers=visitor)[0], 404)
+                self.assertEqual(http(base, record["image"], headers=owner)[0], 200)
+                self.assertEqual(http(base, "/api/history/" + legacy_id, headers=owner)[0], 404)
+                self.assertNotIn(record["id"].encode(), http(base, "/api/history/export", headers=visitor)[1])
+                self.assertIn(record["id"].encode(), http(base, "/api/history/export", headers=owner)[1])
+                self.assertEqual(http(base, record_url, "DELETE", headers=visitor)[0], 404)
+                update = json.dumps({"status": "corrected", "class_id": "plastic"}).encode()
+                self.assertEqual(http(base, record_url, "PATCH", update,
+                                      {**visitor, "Content-Type": "application/json"})[0], 404)
+                self.assertEqual(http(base, record_url, "PATCH", update,
+                                      {**owner, "Content-Type": "application/json"})[0], 200)
+
+            with server(storage, isolate_history=True) as base:
+                self.assertEqual(http(base, record_url, headers=owner)[1]["corrected_class"], "plastic")
+            with server(storage) as base:
+                self.assertEqual(http(base, "/api/history/" + legacy_id)[0], 200)
+                self.assertEqual(http(base, record_url, headers=owner)[0], 404)
 
 
 if __name__ == "__main__":

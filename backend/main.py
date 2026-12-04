@@ -1,10 +1,13 @@
 """Single-origin FastAPI server for the classifier, evidence and SQLite journal."""
 from contextlib import asynccontextmanager
+from hashlib import sha256
 import io
 import json
 import logging
 import os
 from pathlib import Path
+import re
+from secrets import token_urlsafe
 from time import perf_counter
 from typing import Annotated, Literal
 from uuid import UUID
@@ -16,10 +19,11 @@ from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageOps
 from pydantic import BaseModel
 from starlette.concurrency import run_in_threadpool
+from starlette.datastructures import MutableHeaders
 
 from ml.config import CLASSES, COLORS, DATA, LABELS, MODELS, RESULTS as RESULTS_DIR, ROOT
 from ml.features import FEATURE_CONFIG, extract, ranked
-from .history import History, STATUSES
+from .history import History, LOCAL_OWNER, STATUSES
 
 LOG = logging.getLogger("ecosort")
 MAX_BYTES = 10 * 1024 * 1024
@@ -30,6 +34,37 @@ RESULTS = Path(os.getenv("ECOSORT_RESULTS", str(RESULTS_DIR)))
 STORAGE = Path(os.getenv("ECOSORT_STORAGE", str(DATA / "runtime")))
 MODEL_PATH = Path(os.getenv("ECOSORT_MODEL", str(MODELS / "ecosort.joblib")))
 LARGE = "Файл превышает 10 МБ. Выберите фотографию меньшего размера."
+HISTORY_COOKIE = "__Host-ecosort-history"
+
+
+class IsolatedHistory:
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+        path = scope["path"]
+        if path not in {"/api/predict", "/api/history"} and not path.startswith("/api/history/"):
+            await self.app(scope, receive, send)
+            return
+
+        cookie = Request(scope).cookies.get(HISTORY_COOKIE, "")
+        new_session = re.fullmatch(r"[A-Za-z0-9_-]{43}", cookie) is None
+        if new_session:
+            cookie = token_urlsafe(32)
+        scope.setdefault("state", {})["history_owner"] = sha256(cookie.encode("ascii")).hexdigest()
+
+        async def send_private(message):
+            if message["type"] == "http.response.start":
+                headers = MutableHeaders(scope=message)
+                headers["Cache-Control"] = "private, no-store"
+                if new_session:
+                    headers.append("Set-Cookie", f"{HISTORY_COOKIE}={cookie}; Max-Age=31536000; Path=/; Secure; HttpOnly; SameSite=Lax")
+            await send(message)
+
+        await self.app(scope, receive, send_private)
 
 
 class LimitImageUpload:
@@ -88,6 +123,12 @@ async def lifespan(app):
 
 app = FastAPI(title="ЭкоСорт API", version="1.0", lifespan=lifespan)
 app.add_middleware(LimitImageUpload)
+if os.getenv("ECOSORT_ISOLATE_HISTORY") == "1" or os.getenv("RAILWAY_PROJECT_ID"):
+    app.add_middleware(IsolatedHistory)
+
+
+def history_owner(request: Request) -> str:
+    return getattr(request.state, "history_owner", LOCAL_OWNER)
 
 
 def artifact(name: str):
@@ -125,7 +166,7 @@ def clean_filename(filename):
     return "".join(char for char in basename if char.isprintable()).strip()[:160] or "Фото"
 
 
-def classify(bundle, history, filename, content):
+def classify(bundle, history, filename, content, *, owner):
     if len(content) > MAX_BYTES:
         raise HTTPException(413, LARGE)
     start = perf_counter()
@@ -137,7 +178,7 @@ def classify(bundle, history, filename, content):
     output = io.BytesIO()
     image.save(output, format="JPEG", quality=90)
     return history.add(clean_filename(filename), output.getvalue(), str(labels[0][0]), float(values[0][0]),
-                       alternatives, elapsed, bundle["version"], bundle["threshold"])
+                       alternatives, elapsed, bundle["version"], bundle["threshold"], owner=owner)
 
 
 @app.get("/api/health")
@@ -148,13 +189,20 @@ def health(request: Request):
             "max_upload_bytes": MAX_BYTES}
 
 
+@app.get("/api/ready")
+def ready(request: Request):
+    if request.app.state.bundle is None or not (DIST / "index.html").is_file():
+        raise HTTPException(503, "Приложение ещё не готово к работе.")
+    return {"status": "ready"}
+
+
 @app.post("/api/predict", status_code=201)
 async def predict(request: Request, file: Annotated[UploadFile, File()]):
     bundle = request.app.state.bundle
     if bundle is None:
         raise HTTPException(503, "Обученная модель недоступна. Проверьте файл модели и перезапустите сервер.")
     raw = await file.read(MAX_BYTES + 1)
-    return await run_in_threadpool(classify, bundle, request.app.state.history, file.filename, raw)
+    return await run_in_threadpool(classify, bundle, request.app.state.history, file.filename, raw, owner=history_owner(request))
 
 
 @app.get("/api/classes")
@@ -198,20 +246,20 @@ def filters(category, status):
 def history(request: Request, q: Annotated[str, Query(max_length=160)] = "", category: str = "", status: str = "",
             limit: Annotated[int, Query(ge=1, le=100)] = 24, offset: Annotated[int, Query(ge=0)] = 0):
     filters(category, status)
-    return request.app.state.history.listing(q.strip(), category, status, limit, offset)
+    return request.app.state.history.listing(q.strip(), category, status, limit, offset, owner=history_owner(request))
 
 
 @app.get("/api/history/export")
 def export(request: Request, q: Annotated[str, Query(max_length=160)] = "", category: str = "", status: str = ""):
     filters(category, status)
-    return StreamingResponse(request.app.state.history.export(q.strip(), category, status),
+    return StreamingResponse(request.app.state.history.export(q.strip(), category, status, owner=history_owner(request)),
                              media_type="text/csv", headers={"Content-Disposition": 'attachment; filename="ecosort-history.csv"',
                                                              "Cache-Control": "no-store"})
 
 
 @app.get("/api/history/{id}")
 def history_record(request: Request, id: UUID):
-    item = request.app.state.history.get(str(id))
+    item = request.app.state.history.get(str(id), owner=history_owner(request))
     if item is None:
         raise HTTPException(404, "Запись не найдена.")
     return item
@@ -219,7 +267,7 @@ def history_record(request: Request, id: UUID):
 
 @app.get("/api/history/{id}/image")
 def history_image(request: Request, id: UUID):
-    image = request.app.state.history.get_image(str(id))
+    image = request.app.state.history.get_image(str(id), owner=history_owner(request))
     if image is None:
         raise HTTPException(404, "Фотография не найдена.")
     return Response(image, media_type="image/jpeg", headers={"Cache-Control": "private, no-store"})
@@ -232,7 +280,7 @@ def review(request: Request, id: UUID, update: Review):
             raise HTTPException(422, "Выберите новую категорию.")
     elif update.class_id is not None:
         raise HTTPException(422, "Укажите категорию только для исправления.")
-    item = request.app.state.history.review(str(id), update.status, update.class_id)
+    item = request.app.state.history.review(str(id), update.status, update.class_id, owner=history_owner(request))
     if item is None:
         raise HTTPException(404, "Запись не найдена.")
     return item
@@ -240,7 +288,7 @@ def review(request: Request, id: UUID, update: Review):
 
 @app.delete("/api/history/{id}", status_code=204)
 def delete(request: Request, id: UUID):
-    if not request.app.state.history.delete(str(id)):
+    if not request.app.state.history.delete(str(id), owner=history_owner(request)):
         raise HTTPException(404, "Запись не найдена.")
     return Response(status_code=204)
 
