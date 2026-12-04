@@ -1,0 +1,17 @@
+path,group,actual,predicted,score,split,model,top3,image,reason
+cardboard/cardboard248.jpg,g1261,cardboard,paper,0.6676736590211899,test,svm,paper|cardboard|plastic,/media/errors/cardboard248.webp,Плоская поверхность и складки сближают признаки бумаги и картона. Толщина материала плохо видна на снимке.
+glass/glass192.jpg,g0104,glass,plastic,0.7341325939438081,test,svm,plastic|cardboard|glass,/media/errors/glass192.webp,У стекла и прозрачного пластика сходные контуры и световые блики. По одному ракурсу толщина стенок плохо различима.
+glass/glass369.jpg,g0300,glass,plastic,0.6506289648510999,test,svm,plastic|glass|metal,/media/errors/glass369.webp,У стекла и прозрачного пластика сходные контуры и световые блики. По одному ракурсу толщина стенок плохо различима.
+plastic/plastic2.jpg,g1610,plastic,glass,0.6547086384439451,test,svm,glass|plastic|metal,/media/errors/plastic2.webp,У стекла и прозрачного пластика сходные контуры и световые блики. По одному ракурсу толщина стенок плохо различима.
+paper/paper417.jpg,g0855,paper,metal,0.755281027630698,test,svm,metal|plastic|trash,/media/errors/paper417.webp,"Сгибы и тени на листе могут сильнее влиять на LBP и HOG, чем фактура бумаги."
+cardboard/cardboard233.jpg,g1245,cardboard,metal,0.752950913012215,test,svm,metal|trash|cardboard,/media/errors/cardboard233.webp,На плоском участке может быть плохо видна слоистая кромка картона.
+metal/metal4.jpg,g2314,metal,glass,0.6868873020039853,test,svm,glass|metal|trash,/media/errors/metal4.webp,"Гладкая поверхность и локальные блики дают признаки, похожие на другие упаковки."
+plastic/plastic328.jpg,g1753,plastic,paper,0.680134716028475,test,svm,paper|glass|plastic,/media/errors/plastic328.webp,Цвет этикетки и очертания упаковки могут быть сходны у разных материалов.
+plastic/plastic457.jpg,g1896,plastic,metal,0.6732408521265908,test,svm,metal|glass|paper,/media/errors/plastic457.webp,Цвет этикетки и очертания упаковки могут быть сходны у разных материалов.
+metal/metal178.jpg,g2068,metal,glass,0.6712721256686945,test,svm,glass|metal|plastic,/media/errors/metal178.webp,"Гладкая поверхность и локальные блики дают признаки, похожие на другие упаковки."
+glass/glass278.jpg,g0199,glass,paper,0.670830375611759,test,svm,paper|metal|cardboard,/media/errors/glass278.webp,Блики и прозрачные границы объекта могут сливаться со светлым фоном.
+glass/glass391.jpg,g0325,glass,metal,0.6670253812426964,test,svm,metal|glass|plastic,/media/errors/glass391.webp,Блики и прозрачные границы объекта могут сливаться со светлым фоном.
+trash/trash32.jpg,g2454,trash,plastic,0.6668957400178307,test,svm,plastic|cardboard|metal,/media/errors/trash32.webp,Класс разнороден и представлен меньшим числом снимков. Упаковки могут быть похожи на отдельный материал.
+paper/paper299.jpg,g0723,paper,plastic,0.6639836000005319,test,svm,plastic|metal|paper,/media/errors/paper299.webp,"Сгибы и тени на листе могут сильнее влиять на LBP и HOG, чем фактура бумаги."
+paper/paper301.jpg,g0727,paper,plastic,0.6616041596989842,test,svm,plastic|paper|metal,/media/errors/paper301.webp,"Сгибы и тени на листе могут сильнее влиять на LBP и HOG, чем фактура бумаги."
+trash/trash88.jpg,g2515,trash,metal,0.6611180692089402,test,svm,metal|plastic|paper,/media/errors/trash88.webp,Класс разнороден и представлен меньшим числом снимков. Упаковки могут быть похожи на отдельный материал.

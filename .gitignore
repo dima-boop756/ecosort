@@ -1,0 +1,16 @@
+/.venv/
+/.codex-harness/
+__pycache__/
+*.py[cod]
+/data/dataset-resized.zip
+/data/source_sha256.txt
+/data/dataset-resized/
+/data/.extract-*/
+/data/runtime/
+/models/*.candidate
+/frontend/node_modules/
+/frontend/dist/
+/test-results/
+/reproductions/
+*.log
+*.zip

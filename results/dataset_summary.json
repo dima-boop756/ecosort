@@ -1,0 +1,82 @@
+{
+  "source": "https://github.com/garythung/trashnet",
+  "license": "MIT",
+  "archive_sha256": "c060e8abfe5d6de0578ca15be1ed8ad0794a865d333c3473d53d1d9ad6e38b8c",
+  "seed": 42,
+  "original": 2527,
+  "retained": 2521,
+  "corrupt": 0,
+  "classes": [
+    {
+      "id": "glass",
+      "original": 501,
+      "retained": 498,
+      "train": 354,
+      "validation": 72,
+      "test": 72
+    },
+    {
+      "id": "paper",
+      "original": 594,
+      "retained": 594,
+      "train": 426,
+      "validation": 85,
+      "test": 83
+    },
+    {
+      "id": "cardboard",
+      "original": 403,
+      "retained": 403,
+      "train": 289,
+      "validation": 57,
+      "test": 57
+    },
+    {
+      "id": "plastic",
+      "original": 482,
+      "retained": 480,
+      "train": 341,
+      "validation": 69,
+      "test": 70
+    },
+    {
+      "id": "metal",
+      "original": 410,
+      "retained": 409,
+      "train": 292,
+      "validation": 60,
+      "test": 57
+    },
+    {
+      "id": "trash",
+      "original": 137,
+      "retained": 137,
+      "train": 97,
+      "validation": 19,
+      "test": 21
+    }
+  ],
+  "duplicates": {
+    "exact_sets": 3,
+    "exact_removed": 0,
+    "conflicting_removed": 6,
+    "near_pairs": 25,
+    "cross_label_pairs": 2,
+    "phash_distance": 5
+  },
+  "groups": 2496,
+  "related_groups": 25,
+  "max_group_size": 2,
+  "split_group_counts": {
+    "validation": 357,
+    "train": 1781,
+    "test": 358
+  },
+  "group_overlap": 0,
+  "splits": {
+    "train": 1799,
+    "validation": 362,
+    "test": 360
+  },
+  "class_ratio": 4.335766423357664
+}

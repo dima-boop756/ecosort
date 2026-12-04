@@ -1,0 +1,3 @@
+# Keep the byte-level identity of generated research files across checkouts.
+/results/** -text
+/ml/*.py text eol=lf

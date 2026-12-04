@@ -1,0 +1,14 @@
+.codex-harness
+.venv
+.git
+**/__pycache__
+frontend/node_modules
+frontend/dist
+data/*
+!data/TRASHNET-LICENSE.txt
+models/*.candidate
+screenshots
+notebooks
+tests
+reproductions
+*.zip

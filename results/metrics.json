@@ -1,0 +1,533 @@
+{
+  "classes": [
+    "glass",
+    "paper",
+    "cardboard",
+    "plastic",
+    "metal",
+    "trash"
+  ],
+  "models": [
+    {
+      "id": "dummy",
+      "name": "DummyClassifier",
+      "params": {
+        "strategy": "most_frequent"
+      },
+      "features": [],
+      "validation": {
+        "accuracy": 0.23480662983425415,
+        "macro_f1": 0.0633855331841909
+      },
+      "test": {
+        "accuracy": 0.23055555555555557,
+        "macro_f1": 0.06245297215951843,
+        "top3_accuracy": 0.5888888888888889
+      },
+      "classes": [
+        {
+          "class_id": "glass",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 72
+        },
+        {
+          "class_id": "paper",
+          "precision": 0.23055555555555557,
+          "recall": 1.0,
+          "f1": 0.3747178329571106,
+          "support": 83
+        },
+        {
+          "class_id": "cardboard",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 57
+        },
+        {
+          "class_id": "plastic",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 70
+        },
+        {
+          "class_id": "metal",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 57
+        },
+        {
+          "class_id": "trash",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 21
+        }
+      ],
+      "matrix": [
+        [
+          0,
+          72,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          83,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          57,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          70,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          57,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          21,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "knn",
+      "name": "KNN",
+      "params": {
+        "n_neighbors": 3,
+        "weights": "distance"
+      },
+      "features": [
+        "color",
+        "texture"
+      ],
+      "validation": {
+        "accuracy": 0.8149171270718232,
+        "macro_f1": 0.8124303152913668
+      },
+      "test": {
+        "accuracy": 0.8222222222222222,
+        "macro_f1": 0.8156878302274156,
+        "top3_accuracy": 0.9444444444444444
+      },
+      "classes": [
+        {
+          "class_id": "glass",
+          "precision": 0.7887323943661971,
+          "recall": 0.7777777777777778,
+          "f1": 0.7832167832167832,
+          "support": 72
+        },
+        {
+          "class_id": "paper",
+          "precision": 0.8651685393258427,
+          "recall": 0.927710843373494,
+          "f1": 0.8953488372093024,
+          "support": 83
+        },
+        {
+          "class_id": "cardboard",
+          "precision": 0.9574468085106383,
+          "recall": 0.7894736842105263,
+          "f1": 0.8653846153846154,
+          "support": 57
+        },
+        {
+          "class_id": "plastic",
+          "precision": 0.8055555555555556,
+          "recall": 0.8285714285714286,
+          "f1": 0.8169014084507042,
+          "support": 70
+        },
+        {
+          "class_id": "metal",
+          "precision": 0.703125,
+          "recall": 0.7894736842105263,
+          "f1": 0.743801652892562,
+          "support": 57
+        },
+        {
+          "class_id": "trash",
+          "precision": 0.8823529411764706,
+          "recall": 0.7142857142857143,
+          "f1": 0.7894736842105263,
+          "support": 21
+        }
+      ],
+      "matrix": [
+        [
+          56,
+          1,
+          2,
+          7,
+          6,
+          0
+        ],
+        [
+          1,
+          77,
+          0,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          6,
+          45,
+          1,
+          3,
+          1
+        ],
+        [
+          5,
+          2,
+          0,
+          58,
+          5,
+          0
+        ],
+        [
+          6,
+          3,
+          0,
+          3,
+          45,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          2,
+          2,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "svm",
+      "name": "SVM",
+      "params": {
+        "C": 4.0,
+        "gamma": "scale",
+        "class_weight": null
+      },
+      "features": [
+        "color",
+        "texture"
+      ],
+      "validation": {
+        "accuracy": 0.8370165745856354,
+        "macro_f1": 0.837686563988384
+      },
+      "test": {
+        "accuracy": 0.8722222222222222,
+        "macro_f1": 0.8543733405824537,
+        "top3_accuracy": 0.975
+      },
+      "classes": [
+        {
+          "class_id": "glass",
+          "precision": 0.9130434782608695,
+          "recall": 0.875,
+          "f1": 0.8936170212765957,
+          "support": 72
+        },
+        {
+          "class_id": "paper",
+          "precision": 0.8928571428571429,
+          "recall": 0.9036144578313253,
+          "f1": 0.8982035928143712,
+          "support": 83
+        },
+        {
+          "class_id": "cardboard",
+          "precision": 1.0,
+          "recall": 0.9298245614035088,
+          "f1": 0.9636363636363636,
+          "support": 57
+        },
+        {
+          "class_id": "plastic",
+          "precision": 0.8266666666666667,
+          "recall": 0.8857142857142857,
+          "f1": 0.8551724137931035,
+          "support": 70
+        },
+        {
+          "class_id": "metal",
+          "precision": 0.75,
+          "recall": 0.8421052631578947,
+          "f1": 0.7933884297520661,
+          "support": 57
+        },
+        {
+          "class_id": "trash",
+          "precision": 0.8666666666666667,
+          "recall": 0.6190476190476191,
+          "f1": 0.7222222222222222,
+          "support": 21
+        }
+      ],
+      "matrix": [
+        [
+          63,
+          1,
+          0,
+          2,
+          5,
+          1
+        ],
+        [
+          1,
+          75,
+          0,
+          5,
+          2,
+          0
+        ],
+        [
+          0,
+          1,
+          53,
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          2,
+          0,
+          62,
+          4,
+          1
+        ],
+        [
+          3,
+          3,
+          0,
+          3,
+          48,
+          0
+        ],
+        [
+          1,
+          2,
+          0,
+          2,
+          3,
+          13
+        ]
+      ]
+    }
+  ],
+  "selected": "svm",
+  "model_version": "1.2c03e3270a",
+  "threshold": {
+    "threshold": 0.66,
+    "coverage": 0.6325966850828729,
+    "accepted": 229,
+    "accuracy": 0.9344978165938864
+  },
+  "threshold_curve": [
+    {
+      "threshold": 0.0,
+      "coverage": 1.0,
+      "accepted": 362,
+      "accuracy": 0.8370165745856354
+    },
+    {
+      "threshold": 0.05,
+      "coverage": 1.0,
+      "accepted": 362,
+      "accuracy": 0.8370165745856354
+    },
+    {
+      "threshold": 0.1,
+      "coverage": 1.0,
+      "accepted": 362,
+      "accuracy": 0.8370165745856354
+    },
+    {
+      "threshold": 0.15,
+      "coverage": 1.0,
+      "accepted": 362,
+      "accuracy": 0.8370165745856354
+    },
+    {
+      "threshold": 0.2,
+      "coverage": 1.0,
+      "accepted": 362,
+      "accuracy": 0.8370165745856354
+    },
+    {
+      "threshold": 0.25,
+      "coverage": 1.0,
+      "accepted": 362,
+      "accuracy": 0.8370165745856354
+    },
+    {
+      "threshold": 0.3,
+      "coverage": 1.0,
+      "accepted": 362,
+      "accuracy": 0.8370165745856354
+    },
+    {
+      "threshold": 0.35,
+      "coverage": 0.994475138121547,
+      "accepted": 360,
+      "accuracy": 0.8388888888888889
+    },
+    {
+      "threshold": 0.4,
+      "coverage": 0.9917127071823204,
+      "accepted": 359,
+      "accuracy": 0.841225626740947
+    },
+    {
+      "threshold": 0.45,
+      "coverage": 0.9917127071823204,
+      "accepted": 359,
+      "accuracy": 0.841225626740947
+    },
+    {
+      "threshold": 0.5,
+      "coverage": 0.9917127071823204,
+      "accepted": 359,
+      "accuracy": 0.841225626740947
+    },
+    {
+      "threshold": 0.55,
+      "coverage": 0.9917127071823204,
+      "accepted": 359,
+      "accuracy": 0.841225626740947
+    },
+    {
+      "threshold": 0.6,
+      "coverage": 0.9917127071823204,
+      "accepted": 359,
+      "accuracy": 0.841225626740947
+    },
+    {
+      "threshold": 0.65,
+      "coverage": 0.914364640883978,
+      "accepted": 331,
+      "accuracy": 0.8640483383685801
+    },
+    {
+      "threshold": 0.66,
+      "coverage": 0.6325966850828729,
+      "accepted": 229,
+      "accuracy": 0.9344978165938864
+    },
+    {
+      "threshold": 0.7,
+      "coverage": 0.07458563535911603,
+      "accepted": 27,
+      "accuracy": 0.9629629629629629
+    },
+    {
+      "threshold": 0.75,
+      "coverage": 0.04143646408839779,
+      "accepted": 15,
+      "accuracy": 0.9333333333333333
+    },
+    {
+      "threshold": 0.8,
+      "coverage": 0.013812154696132596,
+      "accepted": 5,
+      "accuracy": 1.0
+    },
+    {
+      "threshold": 0.85,
+      "coverage": 0.0,
+      "accepted": 0,
+      "accuracy": null
+    },
+    {
+      "threshold": 0.9,
+      "coverage": 0.0,
+      "accepted": 0,
+      "accuracy": null
+    },
+    {
+      "threshold": 0.95,
+      "coverage": 0.0,
+      "accepted": 0,
+      "accuracy": null
+    },
+    {
+      "threshold": 1.0,
+      "coverage": 0.0,
+      "accepted": 0,
+      "accuracy": null
+    }
+  ],
+  "seed": 42,
+  "weights_comparison": [
+    {
+      "id": "E07",
+      "stage": "features",
+      "model": "svm",
+      "features": [
+        "color",
+        "texture"
+      ],
+      "params": {
+        "C": 4.0,
+        "gamma": "scale",
+        "class_weight": null
+      },
+      "accuracy": 0.8370165745856354,
+      "macro_f1": 0.837686563988384
+    },
+    {
+      "id": "E22",
+      "stage": "weights",
+      "model": "svm",
+      "features": [
+        "color",
+        "texture"
+      ],
+      "params": {
+        "C": 4.0,
+        "gamma": "scale",
+        "class_weight": "balanced"
+      },
+      "accuracy": 0.8342541436464088,
+      "macro_f1": 0.8323211246123606
+    }
+  ],
+  "test_size": 360,
+  "validation_size": 362
+}

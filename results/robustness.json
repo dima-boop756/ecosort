@@ -1,0 +1,456 @@
+{
+  "summary": {
+    "background_count": 12,
+    "background_original_correct": 10,
+    "background_changed_correct": 3,
+    "background_changed_predictions": 9,
+    "multiple_count": 6,
+    "multiple_hits": 2
+  },
+  "examples": [
+    {
+      "kind": "background",
+      "classes": [
+        "glass"
+      ],
+      "paths": [
+        "glass/glass107.jpg"
+      ],
+      "sources": [
+        "/media/robustness/glass-0-source.webp"
+      ],
+      "before": [
+        "metal"
+      ],
+      "before_scores": [
+        0.6591287895988455
+      ],
+      "image": "/media/robustness/glass-0-background.webp",
+      "prediction": "cardboard",
+      "score": 0.6594100841725427,
+      "hit": false,
+      "mask_area": 0.6742502848307291
+    },
+    {
+      "kind": "background",
+      "classes": [
+        "glass"
+      ],
+      "paths": [
+        "glass/glass129.jpg"
+      ],
+      "sources": [
+        "/media/robustness/glass-1-source.webp"
+      ],
+      "before": [
+        "glass"
+      ],
+      "before_scores": [
+        0.6692139758440349
+      ],
+      "image": "/media/robustness/glass-1-background.webp",
+      "prediction": "cardboard",
+      "score": 0.6601245527399122,
+      "hit": false,
+      "mask_area": 0.6053873697916666
+    },
+    {
+      "kind": "background",
+      "classes": [
+        "paper"
+      ],
+      "paths": [
+        "paper/paper106.jpg"
+      ],
+      "sources": [
+        "/media/robustness/paper-0-source.webp"
+      ],
+      "before": [
+        "paper"
+      ],
+      "before_scores": [
+        0.7045454417195091
+      ],
+      "image": "/media/robustness/paper-0-background.webp",
+      "prediction": "cardboard",
+      "score": 0.6593104492100503,
+      "hit": false,
+      "mask_area": 0.5712025960286459
+    },
+    {
+      "kind": "background",
+      "classes": [
+        "paper"
+      ],
+      "paths": [
+        "paper/paper112.jpg"
+      ],
+      "sources": [
+        "/media/robustness/paper-1-source.webp"
+      ],
+      "before": [
+        "paper"
+      ],
+      "before_scores": [
+        0.6743581037260727
+      ],
+      "image": "/media/robustness/paper-1-background.webp",
+      "prediction": "cardboard",
+      "score": 0.6554426552072523,
+      "hit": false,
+      "mask_area": 0.6123046875
+    },
+    {
+      "kind": "background",
+      "classes": [
+        "cardboard"
+      ],
+      "paths": [
+        "cardboard/cardboard111.jpg"
+      ],
+      "sources": [
+        "/media/robustness/cardboard-0-source.webp"
+      ],
+      "before": [
+        "cardboard"
+      ],
+      "before_scores": [
+        0.6611587806119869
+      ],
+      "image": "/media/robustness/cardboard-0-background.webp",
+      "prediction": "cardboard",
+      "score": 0.6594267507139331,
+      "hit": true,
+      "mask_area": 0.6503651936848959
+    },
+    {
+      "kind": "background",
+      "classes": [
+        "cardboard"
+      ],
+      "paths": [
+        "cardboard/cardboard167.jpg"
+      ],
+      "sources": [
+        "/media/robustness/cardboard-1-source.webp"
+      ],
+      "before": [
+        "cardboard"
+      ],
+      "before_scores": [
+        0.6872557846945243
+      ],
+      "image": "/media/robustness/cardboard-1-background.webp",
+      "prediction": "cardboard",
+      "score": 0.6628303495735451,
+      "hit": true,
+      "mask_area": 0.5919596354166666
+    },
+    {
+      "kind": "background",
+      "classes": [
+        "plastic"
+      ],
+      "paths": [
+        "plastic/plastic109.jpg"
+      ],
+      "sources": [
+        "/media/robustness/plastic-0-source.webp"
+      ],
+      "before": [
+        "plastic"
+      ],
+      "before_scores": [
+        0.6663667427926052
+      ],
+      "image": "/media/robustness/plastic-0-background.webp",
+      "prediction": "cardboard",
+      "score": 0.659397116564447,
+      "hit": false,
+      "mask_area": 0.6218922932942709
+    },
+    {
+      "kind": "background",
+      "classes": [
+        "plastic"
+      ],
+      "paths": [
+        "plastic/plastic114.jpg"
+      ],
+      "sources": [
+        "/media/robustness/plastic-1-source.webp"
+      ],
+      "before": [
+        "plastic"
+      ],
+      "before_scores": [
+        0.6561105867889134
+      ],
+      "image": "/media/robustness/plastic-1-background.webp",
+      "prediction": "cardboard",
+      "score": 0.6673495582060157,
+      "hit": false,
+      "mask_area": 0.4979044596354167
+    },
+    {
+      "kind": "background",
+      "classes": [
+        "metal"
+      ],
+      "paths": [
+        "metal/metal11.jpg"
+      ],
+      "sources": [
+        "/media/robustness/metal-0-source.webp"
+      ],
+      "before": [
+        "metal"
+      ],
+      "before_scores": [
+        0.7126757121815656
+      ],
+      "image": "/media/robustness/metal-0-background.webp",
+      "prediction": "metal",
+      "score": 0.6415323366622072,
+      "hit": true,
+      "mask_area": 0.479156494140625
+    },
+    {
+      "kind": "background",
+      "classes": [
+        "metal"
+      ],
+      "paths": [
+        "metal/metal122.jpg"
+      ],
+      "sources": [
+        "/media/robustness/metal-1-source.webp"
+      ],
+      "before": [
+        "metal"
+      ],
+      "before_scores": [
+        0.6656789184764649
+      ],
+      "image": "/media/robustness/metal-1-background.webp",
+      "prediction": "cardboard",
+      "score": 0.6606054811482477,
+      "hit": false,
+      "mask_area": 0.6429697672526041
+    },
+    {
+      "kind": "background",
+      "classes": [
+        "trash"
+      ],
+      "paths": [
+        "trash/trash100.jpg"
+      ],
+      "sources": [
+        "/media/robustness/trash-0-source.webp"
+      ],
+      "before": [
+        "trash"
+      ],
+      "before_scores": [
+        0.6846980747564122
+      ],
+      "image": "/media/robustness/trash-0-background.webp",
+      "prediction": "cardboard",
+      "score": 0.6585991984551052,
+      "hit": false,
+      "mask_area": 0.5019582112630209
+    },
+    {
+      "kind": "background",
+      "classes": [
+        "trash"
+      ],
+      "paths": [
+        "trash/trash113.jpg"
+      ],
+      "sources": [
+        "/media/robustness/trash-1-source.webp"
+      ],
+      "before": [
+        "plastic"
+      ],
+      "before_scores": [
+        0.6469926532685859
+      ],
+      "image": "/media/robustness/trash-1-background.webp",
+      "prediction": "cardboard",
+      "score": 0.6617267389965563,
+      "hit": false,
+      "mask_area": 0.6760457356770834
+    },
+    {
+      "kind": "multiple",
+      "classes": [
+        "paper",
+        "cardboard"
+      ],
+      "paths": [
+        "paper/paper106.jpg",
+        "cardboard/cardboard111.jpg"
+      ],
+      "sources": [
+        "/media/robustness/paper-0-source.webp",
+        "/media/robustness/cardboard-0-source.webp"
+      ],
+      "before": [
+        "paper",
+        "cardboard"
+      ],
+      "before_scores": [
+        0.7045454417195091,
+        0.6611587806119869
+      ],
+      "image": "/media/robustness/pair-0.webp",
+      "prediction": "glass",
+      "score": 0.6585316659121999,
+      "hit": false,
+      "mask_area": null
+    },
+    {
+      "kind": "multiple",
+      "classes": [
+        "glass",
+        "plastic"
+      ],
+      "paths": [
+        "glass/glass107.jpg",
+        "plastic/plastic109.jpg"
+      ],
+      "sources": [
+        "/media/robustness/glass-0-source.webp",
+        "/media/robustness/plastic-0-source.webp"
+      ],
+      "before": [
+        "metal",
+        "plastic"
+      ],
+      "before_scores": [
+        0.6591287895988455,
+        0.6663667427926052
+      ],
+      "image": "/media/robustness/pair-1.webp",
+      "prediction": "metal",
+      "score": 0.6500764906057254,
+      "hit": false,
+      "mask_area": null
+    },
+    {
+      "kind": "multiple",
+      "classes": [
+        "metal",
+        "trash"
+      ],
+      "paths": [
+        "metal/metal11.jpg",
+        "trash/trash100.jpg"
+      ],
+      "sources": [
+        "/media/robustness/metal-0-source.webp",
+        "/media/robustness/trash-0-source.webp"
+      ],
+      "before": [
+        "metal",
+        "trash"
+      ],
+      "before_scores": [
+        0.7126757121815656,
+        0.6846980747564122
+      ],
+      "image": "/media/robustness/pair-2.webp",
+      "prediction": "cardboard",
+      "score": 0.6408545466555756,
+      "hit": false,
+      "mask_area": null
+    },
+    {
+      "kind": "multiple",
+      "classes": [
+        "glass",
+        "metal"
+      ],
+      "paths": [
+        "glass/glass129.jpg",
+        "metal/metal122.jpg"
+      ],
+      "sources": [
+        "/media/robustness/glass-1-source.webp",
+        "/media/robustness/metal-1-source.webp"
+      ],
+      "before": [
+        "glass",
+        "metal"
+      ],
+      "before_scores": [
+        0.6692139758440349,
+        0.6656789184764649
+      ],
+      "image": "/media/robustness/pair-3.webp",
+      "prediction": "metal",
+      "score": 0.6543591365872367,
+      "hit": true,
+      "mask_area": null
+    },
+    {
+      "kind": "multiple",
+      "classes": [
+        "cardboard",
+        "plastic"
+      ],
+      "paths": [
+        "cardboard/cardboard167.jpg",
+        "plastic/plastic114.jpg"
+      ],
+      "sources": [
+        "/media/robustness/cardboard-1-source.webp",
+        "/media/robustness/plastic-1-source.webp"
+      ],
+      "before": [
+        "cardboard",
+        "plastic"
+      ],
+      "before_scores": [
+        0.6872557846945243,
+        0.6561105867889134
+      ],
+      "image": "/media/robustness/pair-4.webp",
+      "prediction": "cardboard",
+      "score": 0.6363149075736413,
+      "hit": true,
+      "mask_area": null
+    },
+    {
+      "kind": "multiple",
+      "classes": [
+        "trash",
+        "paper"
+      ],
+      "paths": [
+        "trash/trash113.jpg",
+        "paper/paper112.jpg"
+      ],
+      "sources": [
+        "/media/robustness/trash-1-source.webp",
+        "/media/robustness/paper-1-source.webp"
+      ],
+      "before": [
+        "plastic",
+        "paper"
+      ],
+      "before_scores": [
+        0.6469926532685859,
+        0.6743581037260727
+      ],
+      "image": "/media/robustness/pair-5.webp",
+      "prediction": "metal",
+      "score": 0.6488742684527327,
+      "hit": false,
+      "mask_area": null
+    }
+  ]
+}

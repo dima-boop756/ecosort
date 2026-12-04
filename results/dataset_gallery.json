@@ -1,0 +1,128 @@
+[
+  {
+    "class_id": "glass",
+    "path": "glass/glass193.jpg",
+    "image": "/media/dataset/glass193.webp",
+    "split": "train",
+    "demo": true
+  },
+  {
+    "class_id": "glass",
+    "path": "glass/glass328.jpg",
+    "image": "/media/dataset/glass328.webp",
+    "split": "train",
+    "demo": false
+  },
+  {
+    "class_id": "glass",
+    "path": "glass/glass461.jpg",
+    "image": "/media/dataset/glass461.webp",
+    "split": "train",
+    "demo": false
+  },
+  {
+    "class_id": "paper",
+    "path": "paper/paper205.jpg",
+    "image": "/media/dataset/paper205.webp",
+    "split": "train",
+    "demo": true
+  },
+  {
+    "class_id": "paper",
+    "path": "paper/paper367.jpg",
+    "image": "/media/dataset/paper367.webp",
+    "split": "train",
+    "demo": false
+  },
+  {
+    "class_id": "paper",
+    "path": "paper/paper527.jpg",
+    "image": "/media/dataset/paper527.webp",
+    "split": "train",
+    "demo": false
+  },
+  {
+    "class_id": "cardboard",
+    "path": "cardboard/cardboard172.jpg",
+    "image": "/media/dataset/cardboard172.webp",
+    "split": "train",
+    "demo": true
+  },
+  {
+    "class_id": "cardboard",
+    "path": "cardboard/cardboard282.jpg",
+    "image": "/media/dataset/cardboard282.webp",
+    "split": "train",
+    "demo": false
+  },
+  {
+    "class_id": "cardboard",
+    "path": "cardboard/cardboard391.jpg",
+    "image": "/media/dataset/cardboard391.webp",
+    "split": "train",
+    "demo": false
+  },
+  {
+    "class_id": "plastic",
+    "path": "plastic/plastic187.jpg",
+    "image": "/media/dataset/plastic187.webp",
+    "split": "train",
+    "demo": true
+  },
+  {
+    "class_id": "plastic",
+    "path": "plastic/plastic316.jpg",
+    "image": "/media/dataset/plastic316.webp",
+    "split": "train",
+    "demo": false
+  },
+  {
+    "class_id": "plastic",
+    "path": "plastic/plastic446.jpg",
+    "image": "/media/dataset/plastic446.webp",
+    "split": "train",
+    "demo": false
+  },
+  {
+    "class_id": "metal",
+    "path": "metal/metal173.jpg",
+    "image": "/media/dataset/metal173.webp",
+    "split": "train",
+    "demo": true
+  },
+  {
+    "class_id": "metal",
+    "path": "metal/metal283.jpg",
+    "image": "/media/dataset/metal283.webp",
+    "split": "train",
+    "demo": false
+  },
+  {
+    "class_id": "metal",
+    "path": "metal/metal395.jpg",
+    "image": "/media/dataset/metal395.webp",
+    "split": "train",
+    "demo": false
+  },
+  {
+    "class_id": "trash",
+    "path": "trash/trash123.jpg",
+    "image": "/media/dataset/trash123.webp",
+    "split": "train",
+    "demo": true
+  },
+  {
+    "class_id": "trash",
+    "path": "trash/trash38.jpg",
+    "image": "/media/dataset/trash38.webp",
+    "split": "train",
+    "demo": false
+  },
+  {
+    "class_id": "trash",
+    "path": "trash/trash74.jpg",
+    "image": "/media/dataset/trash74.webp",
+    "split": "train",
+    "demo": false
+  }
+]

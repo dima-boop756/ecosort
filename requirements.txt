@@ -1,0 +1,12 @@
+# Python 3.12, CPU
+fastapi==0.116.2
+uvicorn==0.35.0
+python-multipart==0.0.22
+scikit-learn==1.7.2
+numpy==2.2.6
+pandas==2.3.3
+Pillow==11.3.0
+scikit-image==0.25.2
+scipy==1.15.3
+matplotlib==3.10.6
+joblib==1.5.2

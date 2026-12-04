@@ -1,0 +1,354 @@
+{
+  "runs": [
+    {
+      "id": "E01",
+      "stage": "baseline",
+      "model": "dummy",
+      "features": [],
+      "params": {
+        "strategy": "most_frequent"
+      },
+      "accuracy": 0.23480662983425415,
+      "macro_f1": 0.0633855331841909
+    },
+    {
+      "id": "E02",
+      "stage": "features",
+      "model": "knn",
+      "features": [
+        "color"
+      ],
+      "params": {
+        "n_neighbors": 7,
+        "weights": "distance"
+      },
+      "accuracy": 0.7624309392265194,
+      "macro_f1": 0.7556753075755959
+    },
+    {
+      "id": "E03",
+      "stage": "features",
+      "model": "knn",
+      "features": [
+        "color",
+        "texture"
+      ],
+      "params": {
+        "n_neighbors": 7,
+        "weights": "distance"
+      },
+      "accuracy": 0.7928176795580111,
+      "macro_f1": 0.7890311196074876
+    },
+    {
+      "id": "E04",
+      "stage": "features",
+      "model": "knn",
+      "features": [
+        "color",
+        "shape"
+      ],
+      "params": {
+        "n_neighbors": 7,
+        "weights": "distance"
+      },
+      "accuracy": 0.7044198895027625,
+      "macro_f1": 0.6929223104253892
+    },
+    {
+      "id": "E05",
+      "stage": "features",
+      "model": "knn",
+      "features": [
+        "color",
+        "texture",
+        "shape"
+      ],
+      "params": {
+        "n_neighbors": 7,
+        "weights": "distance"
+      },
+      "accuracy": 0.7541436464088398,
+      "macro_f1": 0.7566352205771207
+    },
+    {
+      "id": "E06",
+      "stage": "features",
+      "model": "svm",
+      "features": [
+        "color"
+      ],
+      "params": {
+        "C": 4.0,
+        "gamma": "scale",
+        "class_weight": null
+      },
+      "accuracy": 0.7679558011049724,
+      "macro_f1": 0.7391880403240433
+    },
+    {
+      "id": "E07",
+      "stage": "features",
+      "model": "svm",
+      "features": [
+        "color",
+        "texture"
+      ],
+      "params": {
+        "C": 4.0,
+        "gamma": "scale",
+        "class_weight": null
+      },
+      "accuracy": 0.8370165745856354,
+      "macro_f1": 0.837686563988384
+    },
+    {
+      "id": "E08",
+      "stage": "features",
+      "model": "svm",
+      "features": [
+        "color",
+        "shape"
+      ],
+      "params": {
+        "C": 4.0,
+        "gamma": "scale",
+        "class_weight": null
+      },
+      "accuracy": 0.7762430939226519,
+      "macro_f1": 0.7576458157031575
+    },
+    {
+      "id": "E09",
+      "stage": "features",
+      "model": "svm",
+      "features": [
+        "color",
+        "texture",
+        "shape"
+      ],
+      "params": {
+        "C": 4.0,
+        "gamma": "scale",
+        "class_weight": null
+      },
+      "accuracy": 0.8011049723756906,
+      "macro_f1": 0.7860428473434681
+    },
+    {
+      "id": "E10",
+      "stage": "parameters",
+      "model": "knn",
+      "features": [
+        "color",
+        "texture"
+      ],
+      "params": {
+        "n_neighbors": 3,
+        "weights": "uniform"
+      },
+      "accuracy": 0.7900552486187845,
+      "macro_f1": 0.781810120700558
+    },
+    {
+      "id": "E11",
+      "stage": "parameters",
+      "model": "knn",
+      "features": [
+        "color",
+        "texture"
+      ],
+      "params": {
+        "n_neighbors": 3,
+        "weights": "distance"
+      },
+      "accuracy": 0.8149171270718232,
+      "macro_f1": 0.8124303152913668
+    },
+    {
+      "id": "E12",
+      "stage": "parameters",
+      "model": "knn",
+      "features": [
+        "color",
+        "texture"
+      ],
+      "params": {
+        "n_neighbors": 7,
+        "weights": "uniform"
+      },
+      "accuracy": 0.7928176795580111,
+      "macro_f1": 0.7870271097958218
+    },
+    {
+      "id": "E13",
+      "stage": "parameters",
+      "model": "knn",
+      "features": [
+        "color",
+        "texture"
+      ],
+      "params": {
+        "n_neighbors": 13,
+        "weights": "uniform"
+      },
+      "accuracy": 0.7541436464088398,
+      "macro_f1": 0.7391239744039804
+    },
+    {
+      "id": "E14",
+      "stage": "parameters",
+      "model": "knn",
+      "features": [
+        "color",
+        "texture"
+      ],
+      "params": {
+        "n_neighbors": 13,
+        "weights": "distance"
+      },
+      "accuracy": 0.7679558011049724,
+      "macro_f1": 0.7568519331868951
+    },
+    {
+      "id": "E15",
+      "stage": "parameters",
+      "model": "knn",
+      "features": [
+        "color",
+        "texture"
+      ],
+      "params": {
+        "n_neighbors": 21,
+        "weights": "uniform"
+      },
+      "accuracy": 0.7265193370165746,
+      "macro_f1": 0.6995165320055619
+    },
+    {
+      "id": "E16",
+      "stage": "parameters",
+      "model": "knn",
+      "features": [
+        "color",
+        "texture"
+      ],
+      "params": {
+        "n_neighbors": 21,
+        "weights": "distance"
+      },
+      "accuracy": 0.7403314917127072,
+      "macro_f1": 0.7150978054446675
+    },
+    {
+      "id": "E17",
+      "stage": "parameters",
+      "model": "svm",
+      "features": [
+        "color",
+        "texture"
+      ],
+      "params": {
+        "C": 1.0,
+        "gamma": "scale",
+        "class_weight": null
+      },
+      "accuracy": 0.8149171270718232,
+      "macro_f1": 0.7983939017439236
+    },
+    {
+      "id": "E18",
+      "stage": "parameters",
+      "model": "svm",
+      "features": [
+        "color",
+        "texture"
+      ],
+      "params": {
+        "C": 1.0,
+        "gamma": 0.7,
+        "class_weight": null
+      },
+      "accuracy": 0.8121546961325967,
+      "macro_f1": 0.7957063367054763
+    },
+    {
+      "id": "E19",
+      "stage": "parameters",
+      "model": "svm",
+      "features": [
+        "color",
+        "texture"
+      ],
+      "params": {
+        "C": 4.0,
+        "gamma": 0.7,
+        "class_weight": null
+      },
+      "accuracy": 0.8232044198895028,
+      "macro_f1": 0.8209249704752278
+    },
+    {
+      "id": "E20",
+      "stage": "parameters",
+      "model": "svm",
+      "features": [
+        "color",
+        "texture"
+      ],
+      "params": {
+        "C": 12.0,
+        "gamma": "scale",
+        "class_weight": null
+      },
+      "accuracy": 0.8232044198895028,
+      "macro_f1": 0.8219444805769752
+    },
+    {
+      "id": "E21",
+      "stage": "parameters",
+      "model": "svm",
+      "features": [
+        "color",
+        "texture"
+      ],
+      "params": {
+        "C": 12.0,
+        "gamma": 0.7,
+        "class_weight": null
+      },
+      "accuracy": 0.8121546961325967,
+      "macro_f1": 0.806441403928964
+    },
+    {
+      "id": "E22",
+      "stage": "weights",
+      "model": "svm",
+      "features": [
+        "color",
+        "texture"
+      ],
+      "params": {
+        "C": 4.0,
+        "gamma": "scale",
+        "class_weight": "balanced"
+      },
+      "accuracy": 0.8342541436464088,
+      "macro_f1": 0.8323211246123606
+    }
+  ],
+  "feature_names": {
+    "color": {
+      "label": "Цвет",
+      "dimensions": 161
+    },
+    "texture": {
+      "label": "LBP",
+      "dimensions": 140
+    },
+    "shape": {
+      "label": "HOG",
+      "dimensions": 800
+    }
+  }
+}

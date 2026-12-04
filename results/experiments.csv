@@ -1,0 +1,23 @@
+id,stage,model,features,params,accuracy,macro_f1
+E01,baseline,dummy,,"{""strategy"": ""most_frequent""}",0.23480662983425415,0.0633855331841909
+E02,features,knn,color,"{""n_neighbors"": 7, ""weights"": ""distance""}",0.7624309392265194,0.7556753075755959
+E03,features,knn,color+texture,"{""n_neighbors"": 7, ""weights"": ""distance""}",0.7928176795580111,0.7890311196074876
+E04,features,knn,color+shape,"{""n_neighbors"": 7, ""weights"": ""distance""}",0.7044198895027625,0.6929223104253892
+E05,features,knn,color+texture+shape,"{""n_neighbors"": 7, ""weights"": ""distance""}",0.7541436464088398,0.7566352205771207
+E06,features,svm,color,"{""C"": 4.0, ""gamma"": ""scale"", ""class_weight"": null}",0.7679558011049724,0.7391880403240433
+E07,features,svm,color+texture,"{""C"": 4.0, ""gamma"": ""scale"", ""class_weight"": null}",0.8370165745856354,0.837686563988384
+E08,features,svm,color+shape,"{""C"": 4.0, ""gamma"": ""scale"", ""class_weight"": null}",0.7762430939226519,0.7576458157031575
+E09,features,svm,color+texture+shape,"{""C"": 4.0, ""gamma"": ""scale"", ""class_weight"": null}",0.8011049723756906,0.7860428473434681
+E10,parameters,knn,color+texture,"{""n_neighbors"": 3, ""weights"": ""uniform""}",0.7900552486187845,0.781810120700558
+E11,parameters,knn,color+texture,"{""n_neighbors"": 3, ""weights"": ""distance""}",0.8149171270718232,0.8124303152913668
+E12,parameters,knn,color+texture,"{""n_neighbors"": 7, ""weights"": ""uniform""}",0.7928176795580111,0.7870271097958218
+E13,parameters,knn,color+texture,"{""n_neighbors"": 13, ""weights"": ""uniform""}",0.7541436464088398,0.7391239744039804
+E14,parameters,knn,color+texture,"{""n_neighbors"": 13, ""weights"": ""distance""}",0.7679558011049724,0.7568519331868951
+E15,parameters,knn,color+texture,"{""n_neighbors"": 21, ""weights"": ""uniform""}",0.7265193370165746,0.6995165320055619
+E16,parameters,knn,color+texture,"{""n_neighbors"": 21, ""weights"": ""distance""}",0.7403314917127072,0.7150978054446675
+E17,parameters,svm,color+texture,"{""C"": 1.0, ""gamma"": ""scale"", ""class_weight"": null}",0.8149171270718232,0.7983939017439236
+E18,parameters,svm,color+texture,"{""C"": 1.0, ""gamma"": 0.7, ""class_weight"": null}",0.8121546961325967,0.7957063367054763
+E19,parameters,svm,color+texture,"{""C"": 4.0, ""gamma"": 0.7, ""class_weight"": null}",0.8232044198895028,0.8209249704752278
+E20,parameters,svm,color+texture,"{""C"": 12.0, ""gamma"": ""scale"", ""class_weight"": null}",0.8232044198895028,0.8219444805769752
+E21,parameters,svm,color+texture,"{""C"": 12.0, ""gamma"": 0.7, ""class_weight"": null}",0.8121546961325967,0.806441403928964
+E22,weights,svm,color+texture,"{""C"": 4.0, ""gamma"": ""scale"", ""class_weight"": ""balanced""}",0.8342541436464088,0.8323211246123606
